@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cell-pinn"
+version = "1.0.0"
+description = "Physics-Constrained Li-ion Battery State-of-Health & End-of-Life Digital Twin (NASA PCoE)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Himanshu Abhay Bhisikar", email = "himanshubhisikar@gmail.com" },
+]
+keywords = [
+    "physics-informed-neural-networks",
+    "sciml",
+    "digital-twin",
+    "battery-soh",
+    "rul",
+    "nasa-pcoe",
+    "arrhenius",
+    "onnx",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

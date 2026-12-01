@@ -1,0 +1,26 @@
+{
+  "batch_size": 256,
+  "warmup_runs": 15,
+  "benchmark_runs": 100,
+  "intra_op_threads": 4,
+  "compiler": "g++ 15.3.0 (-O3, C++17)",
+  "ort_cpp_version": "1.30.0",
+  "onnx_cpp_fp32": {
+    "model": "outputs/models/cell_pinn_fp32.onnx",
+    "p50_ms": 0.1014,
+    "p95_ms": 0.1476,
+    "throughput_samples_per_sec": 2524542.8,
+    "speedup_vs_pytorch_py": 4.81,
+    "sample_soh_cycle20": 0.9671,
+    "sample_soh_cycle120": 0.7997
+  },
+  "onnx_cpp_int8": {
+    "model": "outputs/models/cell_pinn_int8.onnx",
+    "p50_ms": 0.1152,
+    "p95_ms": 0.1500,
+    "throughput_samples_per_sec": 2221499.1,
+    "speedup_vs_pytorch_py": 4.24,
+    "sample_soh_cycle20": 0.9675,
+    "sample_soh_cycle120": 0.8014
+  }
+}

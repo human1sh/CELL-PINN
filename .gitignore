@@ -1,0 +1,26 @@
+# Python & test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Raw NASA .mat downloads and processed binary tables (reproducible via `python3 main.py ingest`)
+data/raw/*.mat
+data/processed/*.parquet
+
+# Trained PyTorch checkpoints & exported ONNX binaries (reproducible via `python3 main.py benchmark && python3 main.py export`)
+outputs/models/*.pt
+outputs/models/*.onnx
+
+# C++ build artifacts
+cpp/build/
+
+# OS & editor files
+.DS_Store
+*.swp

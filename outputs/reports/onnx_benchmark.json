@@ -1,0 +1,51 @@
+{
+  "batch_size": 256,
+  "opset": 17,
+  "artifacts": {
+    "fp32_size_kb": 37.12,
+    "int8_size_kb": 29.53
+  },
+  "latency_cpu": {
+    "pytorch_fp32": {
+      "p50_ms": 0.4879,
+      "p95_ms": 0.7215,
+      "throughput_samples_per_sec": 524689.1
+    },
+    "onnx_fp32": {
+      "p50_ms": 0.1715,
+      "p95_ms": 0.2041,
+      "throughput_samples_per_sec": 1492581.0
+    },
+    "onnx_int8": {
+      "p50_ms": 0.2276,
+      "p95_ms": 0.3046,
+      "throughput_samples_per_sec": 1124834.8
+    },
+    "speedup_fp32_vs_pytorch": 2.84,
+    "speedup_int8_vs_pytorch": 2.14
+  },
+  "accuracy_ood_test": {
+    "pytorch_fp32": {
+      "r2": 0.80553,
+      "mae_soh": 0.02722,
+      "mae_pct": 2.722
+    },
+    "onnx_fp32": {
+      "r2": 0.80553,
+      "mae_soh": 0.02722,
+      "mae_pct": 2.722
+    },
+    "onnx_int8": {
+      "r2": 0.80493,
+      "mae_soh": 0.0273,
+      "mae_pct": 2.73
+    },
+    "fp32_max_abs_diff": 0.0
+  },
+  "drift_guardrail": {
+    "observed_int8_r2_drop": 0.0006,
+    "observed_int8_mae_increase_soh": 8e-05,
+    "int8_passed": true,
+    "recommended_artifact": "onnx_int8"
+  }
+}

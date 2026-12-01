@@ -1,0 +1,21 @@
+{
+  "source_name": "NASA Ames PCoE Li-ion Battery Aging Dataset (29 Real 18650 Cells)",
+  "total_mat_files_downloaded": 29,
+  "total_raw_mb": 171.71,
+  "eligible_cells": 16,
+  "total_discharge_cycles": 1789,
+  "ambient_temp_distribution_c": {
+    "4.0": 5,
+    "24.0": 7,
+    "43.0": 4
+  },
+  "cells_reaching_eol_80": 12,
+  "missing_pct": {
+    "re_ohm": 3.58,
+    "rct_ohm": 3.58,
+    "t_mean_c": 0.0,
+    "i_dis_a": 0.0,
+    "v_mean_v": 0.0
+  },
+  "ingested_at_utc": "2026-11-29T11:54:52.270935+00:00"
+}

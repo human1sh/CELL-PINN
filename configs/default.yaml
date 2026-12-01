@@ -1,0 +1,77 @@
+project:
+  name: CELL-PINN
+  seed: 42
+  seeds: [42, 101, 202, 303, 404]
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  outputs_dir: outputs
+  figures_dir: outputs/figures
+  reports_dir: outputs/reports
+  models_dir: outputs/models
+
+data:
+  source_name: "NASA Ames PCoE Li-ion Battery Aging Dataset (29 Real 18650 Cells)"
+  base_url: "https://raw.githubusercontent.com/MullaAhmed/Predicting-RUL-for-EV-Battery/main/{cell_id}.mat"
+  cells:
+    - B0005
+    - B0006
+    - B0007
+    - B0018
+    - B0025
+    - B0026
+    - B0027
+    - B0028
+    - B0029
+    - B0030
+    - B0031
+    - B0032
+    - B0033
+    - B0034
+    - B0036
+    - B0038
+    - B0039
+    - B0040
+    - B0041
+    - B0045
+    - B0046
+    - B0047
+    - B0048
+    - B0049
+    - B0051
+    - B0053
+    - B0054
+    - B0055
+    - B0056
+  min_discharge_cycles: 35
+  min_capacity_ah: 0.3
+  eol_soh_threshold: 0.80
+
+splits:
+  # (a) Future-cycle OOD extrapolation (train early life -> test late life / EOL)
+  ood_train_frac: 0.50
+  ood_val_frac: 0.60
+  # (b) Held-out cell cross-cell split
+  cell_val_frac: 0.15
+  cell_test_frac: 0.25
+
+model:
+  hidden_dims: [64, 64, 32]
+  dropout: 0.05
+  residual_bound: 0.12
+  epochs: 220
+  batch_size: 256
+  lr_nn: 0.002
+  lr_phys: 0.01
+  weight_decay: 0.0001
+  patience: 25
+  lam_mono: 15.0
+
+onnx:
+  opset: 17
+  benchmark_runs: 100
+  warmup_runs: 15
+  batch_size: 256
+  max_int8_r2_drop: 0.01
+  max_int8_mae_increase: 0.005
