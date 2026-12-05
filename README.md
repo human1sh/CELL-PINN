@@ -12,6 +12,20 @@
 
 ---
 
+## Research Summary
+
+| | |
+|---|---|
+| **Question** | Can physics priors extrapolate Li-ion state of health and end of life from early-cycle data without unphysical healing? |
+| **Approach** | Two-mechanism aging backbone (SEI diffusion √N and active-material loss N^z) plus a bounded residual MLP, with an aging-monotonicity penalty. |
+| **Baselines & validation** | HistGBR and an unconstrained MLP; future-cycle OOD split (train ≤ 50% life, test > 60% life) and held-out cells; 5 seeds; causal features from cycles 1–15 only. |
+| **Headline result** | EOL error 8.9 cycles vs 35.0 (HistGBR), ~4× lower; R² 0.701 ± 0.082 with 0.47% monotonicity violations (λ=15); C++17 ONNX runs 4.81× faster than PyTorch (0.101 ms per batch of 256). |
+| **Limitations** | Only 16 cells (12 reach EOL) from one laboratory dataset (NASA Ames PCoE), not Indian field data. Trade-off: λ=0 gives higher R² (0.792) than λ=15 (0.701). The held-out-cell gain is modest (SOH MAE 6.80% vs 7.82%). |
+| **Open questions** | Validation on other datasets and chemistries, field telemetry, and calibrated uncertainty on EOL predictions. |
+| **Reproduce** | `pip install -r requirements.txt`, then run the full pipeline as in Quickstart below. |
+
+---
+
 ## Key Results (Real NASA Ames PCoE 18650 Fleet, 5-Seed Benchmark)
 
 - **Real Laboratory Dataset**: Downloaded and parsed all **29 NASA PCoE `.mat` files** (`171.7 MB`), yielding **16 QA/QC-clean 18650 cells** (`1,789` discharge cycles across `4°C`, `24°C`, and `43°C`, with `12` cells crossing `80% SOH` EOL). Features are strictly causal (early-life cycles `1–15` only; zero future voltage/duration leakage).
