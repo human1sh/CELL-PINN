@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use CELL-PINN in your research or engineering workflows, please cite it as below."
+type: software
+title: "CELL-PINN: Physics-Constrained Li-ion Battery State-of-Health & End-of-Life Digital Twin"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/human1sh/CELL-PINN"
+authors:
+  - family-names: Bhisikar
+    given-names: Himanshu Abhay
+    orcid: "https://orcid.org/0000-0001-9477-1057"
